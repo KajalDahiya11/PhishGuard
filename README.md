@@ -88,7 +88,7 @@ uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 
 ## Deploy on Render
 
-The repository includes a Render Blueprint in `render.yaml`. Create a new Blueprint from the `KajalDahiya11/PhishGuard` GitHub repository in the Render dashboard and deploy the `phishguard` web service. The build installs only the runtime dependencies and downloads the required NLTK resources; training dependencies and experimental model files are not needed by the hosted API.
+The repository includes a Render Blueprint in `render.yaml` and pins Python 3.11 for runtime dependency compatibility. Create a new Blueprint from the `KajalDahiya11/PhishGuard` GitHub repository in the Render dashboard and deploy the `phishguard` web service. The build installs only the runtime dependencies and downloads the required NLTK resources; training dependencies and experimental model files are not needed by the hosted API.
 
 The dashboard and API share the same service URL. The TF-IDF model used by the API is included in the repository; source datasets, local virtual environments, SQLite history, and large experimental model weights are excluded.
 
