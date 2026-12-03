@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: phishguard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-deploy.txt && python -c "import nltk; [nltk.download(package, quiet=True, raise_on_error=True) for package in ('punkt', 'punkt_tab', 'stopwords')]"
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PHISHGUARD_HISTORY_ENABLED
+        value: "false"

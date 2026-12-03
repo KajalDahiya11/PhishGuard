@@ -1,0 +1,28 @@
+{
+  "source": "Combined CEAS spam data and phishing/legitimate dataset provided for this project",
+  "files": [
+    "CEAS_08.csv",
+    "phishing_legit_dataset_KD_10000.csv"
+  ],
+  "rows": 48919,
+  "label_mappings": {
+    "CEAS_08.csv": {
+      "0": "legitimate",
+      "1": "spam"
+    },
+    "phishing_legit_dataset_KD_10000.csv": {
+      "0": "legitimate",
+      "1": "phishing"
+    }
+  },
+  "label_counts": {
+    "spam": 21674,
+    "legitimate": 21245,
+    "phishing": 6000
+  },
+  "source_counts": {
+    "CEAS_08": 38963,
+    "phishing_legit_dataset_KD_10000": 9956
+  },
+  "note": "CEAS labels 0/1 map to legitimate/spam; the supplied phishing dataset labels 0/1 map to legitimate/phishing."
+}

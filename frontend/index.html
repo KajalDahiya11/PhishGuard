@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef3fc" />
+    <title>PhishGuard AI | Email Threat Intelligence</title>
+    <link rel="stylesheet" href="/static/style.css?v=6" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 32 36" aria-hidden="true">
+            <path d="M16 1.5 29 6v10.1c0 8.3-5.3 14.6-13 18.4C8.3 30.7 3 24.4 3 16.1V6l13-4.5Z" />
+          </svg>
+          <h1>PhishGuard AI</h1>
+        </div>
+        <p>Paste an email content <span aria-hidden="true">→</span> instant fraud detection + deep analytics dashboard</p>
+      </header>
+
+      <section class="dashboard-grid" aria-label="Email threat analysis">
+        <article class="panel inspector-panel">
+          <div class="panel-heading">
+            <h2><span class="heading-icon" aria-hidden="true">📧</span>Email Inspector</h2>
+            <span class="live-pill" id="apiStatus"><span></span>Checking API</span>
+          </div>
+
+          <label class="sr-only" for="emailInput">Paste the complete email, including headers and links</label>
+          <textarea id="emailInput" spellcheck="false" aria-describedby="emailHint" placeholder="Paste the email here, including its sender, subject, and message."></textarea>
+          <p class="input-hint" id="emailHint">Paste the full message. We’ll extract its subject and links automatically.</p>
+
+          <div class="action-row">
+            <button class="button button-primary" id="analyzeBtn" type="button">
+              <span aria-hidden="true">🔎</span> Analyze Email
+            </button>
+          </div>
+
+        </article>
+
+        <article class="panel intelligence-panel">
+          <div class="panel-heading">
+            <h2><span class="heading-icon" aria-hidden="true">📊</span>Risk Intelligence Dashboard</h2>
+          </div>
+
+          <div class="summary-grid">
+            <section class="summary-card risk-card" aria-label="Email risk score">
+              <span class="summary-label">RISK SCORE</span>
+              <strong class="summary-number" id="riskScore">—</strong>
+              <div class="risk-meter" aria-hidden="true"><span id="riskMeter"></span></div>
+              <span class="risk-caption" id="riskCaption">Analyze an email to calculate risk</span>
+            </section>
+            <section class="summary-card flags-card" aria-label="Suspicious indicators">
+              <span class="summary-label">SUSPICIOUS FLAGS</span>
+              <strong class="summary-number" id="flagCount">—</strong>
+              <span class="summary-note">detected indicator types</span>
+            </section>
+          </div>
+
+          <div class="signal-strip" aria-label="Link and urgency signals">
+            <div class="signal-item">
+              <span class="signal-icon" aria-hidden="true">🔗</span>
+              <strong>Links found <span id="linksFound">—</span></strong>
+            </div>
+            <div class="signal-item">
+              <span class="signal-icon" aria-hidden="true">⚠️</span>
+              <strong>Suspicious links <span class="signal-answer" id="suspiciousLinks">—</span></strong>
+            </div>
+            <div class="signal-item">
+              <span class="signal-icon" aria-hidden="true">🚨</span>
+              <strong>Urgent triggers <span id="urgentTriggers">—</span></strong>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-legend"><span></span>Detected indicators</div>
+            <div class="chart" role="img" aria-label="Detected email risk indicators">
+              <div class="chart-axis" aria-hidden="true">
+                <span>6</span><span>4</span><span>2</span><span>0</span>
+              </div>
+              <div class="chart-plot">
+                <div class="chart-grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="chart-column">
+                  <strong class="chart-value" id="urgencyValue">0</strong>
+                  <span class="chart-bar bar-urgency" id="urgencyBar"></span>
+                  <span class="chart-label">Urgency</span>
+                </div>
+                <div class="chart-column">
+                  <strong class="chart-value" id="sensitiveValue">0</strong>
+                  <span class="chart-bar bar-sensitive" id="sensitiveBar"></span>
+                  <span class="chart-label">Sensitive info</span>
+                </div>
+                <div class="chart-column">
+                  <strong class="chart-value" id="spoofingValue">0</strong>
+                  <span class="chart-bar bar-spoofing" id="spoofingBar"></span>
+                  <span class="chart-label">Spoofing</span>
+                </div>
+                <div class="chart-column">
+                  <strong class="chart-value" id="linksValue">0</strong>
+                  <span class="chart-bar bar-links" id="linksBar"></span>
+                  <span class="chart-label">Suspicious links</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel result-panel result-box is-hidden" id="resultBox" aria-live="polite" aria-labelledby="resultsHeading">
+        <div class="result-section-heading">
+          <div>
+            <span class="summary-label">ANALYSIS RESULTS</span>
+            <h2 id="resultsHeading">Email assessment</h2>
+          </div>
+          <span class="result-state" id="resultState"></span>
+        </div>
+        <p class="result-copy" id="resultDescription"></p>
+        <p class="result-feedback" id="resultFeedback" hidden></p>
+        <div class="prediction-grid" id="predictionGrid"></div>
+        <div class="trigger-section">
+          <h3>Words and signals that triggered this assessment</h3>
+          <div class="trigger-list" id="triggerList"></div>
+        </div>
+        <p class="result-disclaimer">Class percentages are trained-model estimates, not guarantees. Trigger words and sender/link flags are rule-based clues, not proof.</p>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="historyHeading">
+        <div class="history-heading">
+          <div>
+            <span class="summary-label">LOCAL SQLITE DATABASE</span>
+            <h2 id="historyHeading">Detection history</h2>
+          </div>
+          <button class="button button-secondary" id="refreshHistoryBtn" type="button">↻ Refresh</button>
+        </div>
+        <div class="history-summary" aria-label="Detection totals">
+          <div class="history-stat"><span>Total scans</span><strong id="historyTotal">—</strong></div>
+          <div class="history-stat"><span>Phishing</span><strong id="historyPhishing">—</strong></div>
+          <div class="history-stat"><span>Spam</span><strong id="historySpam">—</strong></div>
+          <div class="history-stat"><span>Legitimate</span><strong id="historyLegitimate">—</strong></div>
+        </div>
+        <p class="history-message" id="historyMessage" role="status">Loading saved detections…</p>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr><th scope="col">Email</th><th scope="col">Prediction</th><th scope="col">Risk</th><th scope="col">Analyzed</th></tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">PhishGuard AI <span>•</span> Email threat analysis powered by your local model</footer>
+    </main>
+
+    <script src="/static/script.js?v=7"></script>
+  </body>
+</html>

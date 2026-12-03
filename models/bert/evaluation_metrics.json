@@ -1,0 +1,32 @@
+{
+  "accuracy": 0.6666666666666666,
+  "precision_macro": 0.5,
+  "recall_macro": 0.6666666666666666,
+  "f1_macro": 0.5555555555555555,
+  "per_class_f1": {
+    "legitimate": 0.6666666666666666,
+    "spam": 0.0,
+    "phishing": 1.0
+  },
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "dataset_size": 6,
+  "train_size": 3,
+  "test_size": 3,
+  "epochs": 3
+}
